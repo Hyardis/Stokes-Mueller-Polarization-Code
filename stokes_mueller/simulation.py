@@ -80,7 +80,7 @@ def plot_spectrum(material = "Au", theta = (70, 50, 70), show = "fractional pola
            [ 0.94757407,  0.94979798,  0.95187137, ...,  0.85940061,
              0.85942953,  0.85945821]], shape=(2, 750))
 
-    >>> plot_spectrum(material = "Au", theta = (70, 50, 70), show = "transmittance", min = 5, max = 80, step = 0.1)                       
+    >>> plot_spectrum(material = "Au", theta = (70, 50, 70), show = "transmittance", min = 5, max = 80, step = 0.1)
     Refractive index of Au - data source: Hagemann-2
     array([[5.00000000e+00, 5.10000000e+00, 5.20000000e+00, ...,
             7.97000000e+01, 7.98000000e+01, 7.99000000e+01],
@@ -120,7 +120,7 @@ def plot_spectrum(material = "Au", theta = (70, 50, 70), show = "fractional pola
         fractional_polarization = (1 - rho**2)/(1 + rho**2)
         plt.plot(E_eV, 100*fractional_polarization, color = "blue", label = "fractional polarization")
         plt.ylabel("fractional polarization [%]")
-        plt.ylim(0, 100)        
+        plt.ylim(0, 100) # probably not a good idea to limit the window, because the phase shift may be negative
         data = np.array([E_eV, fractional_polarization])
 
     if show == "phase shift" or show == "polarization":
@@ -130,7 +130,7 @@ def plot_spectrum(material = "Au", theta = (70, 50, 70), show = "fractional pola
             delta = -delta
 
         delta_deg = np.rad2deg(delta)
-        # ensure graph continuity (np. angle returns only in range -180..180)
+        # ensure graph continuity (np.angle returns only in range -180..180)
         for i in range(0, len(delta_deg)): 
             # if there is a sudden drop of more than 180 deg
             if delta_deg[i - 1] > 170 and delta_deg[i] < (delta_deg[i - 1] - 180): 
