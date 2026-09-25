@@ -26,7 +26,7 @@ plt.rcParams["font.serif"] = ["Times New Roman"]
 plt.rcParams["mathtext.fontset"] = "stix"
 
 
-def plot_spectrum(material = "Au", theta = (70, 50, 70), show = "fractional polarization", min = 5, max = 80, step = 0.1, source = "auto", formalism = "Schmising", preset = "none"):
+def plot_spectrum(material = "Au", theta = (70, 50, 70), show = "fractional polarization", min = 5, max = 80, step = 0.1, source = "auto", preset = "none"):
     """
     Plots the spectrum of optical properties for the chosen material and incidence. 
     
@@ -57,8 +57,6 @@ def plot_spectrum(material = "Au", theta = (70, 50, 70), show = "fractional pola
     source : str, optional
         Preffered experimental data source for the refractive index from RefractiveIndex database.
         Default is 'auto', which will select the best available source for the given beam energy.
-    formalism : str, optional
-        Sign convention for helicity. 'Schmising' (by default) or 'Koide'
     preset : str, optional
         bypass all parameters and reconstrunct calculations from literature. "Koide 3a" or "Koide 3b".
         Default is "none".
@@ -101,13 +99,11 @@ def plot_spectrum(material = "Au", theta = (70, 50, 70), show = "fractional pola
         theta = (80, 70, 80)
         show = "polarization"
         source = "Hagemann-2"
-        formalism = "Koide"
     elif preset == "Koide 3b":
         material = "Au"
         theta = (70, 50, 70)
         show = "transmittance"
         source = "Hagemann-2"
-        formalism = "Koide"
 
     E_eV = np.arange(min, max, step)
     # creates n as an array of metrics across the spectrum range
@@ -125,9 +121,6 @@ def plot_spectrum(material = "Au", theta = (70, 50, 70), show = "fractional pola
 
     if show == "phase shift" or show == "polarization":
         delta = np.angle(rp/rs)
-        # Koide paper uses inverted helicity convention
-        if formalism == "Koide": 
-            delta = -delta
 
         delta_deg = np.rad2deg(delta)
         # ensure graph continuity (np.angle returns only in range -180..180)
