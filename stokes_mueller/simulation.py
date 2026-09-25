@@ -284,7 +284,7 @@ def optimize_geometry(material = "Mo", E_eV = 70, x0 = np.array([45, 78]), incid
             get_n(material, E_eV, source, cite = True)
             print("Cause of algorithm termination:", result.message)
             print("figure of merit =", fmax, "\nalpha =", amax, "\ntheta =", tmax)
-            print("Preparing the plot...")
+            print("Scanning the surroundings of the found maximum...")
             x = []
             y = []
             z = []
@@ -328,7 +328,7 @@ def optimize_geometry(material = "Mo", E_eV = 70, x0 = np.array([45, 78]), incid
             get_n(material, E_eV, source, cite = True) # prints refraction index source citation
             print("Cause of algorithm termination:", result.message)
             print("figure of merit =", fmax, "\nalpha =", amax)
-            print("Preparing the plot...")
+            print("Scanning the surroundings of the found maximum...")
             x = []
             y = []
             for a in np.arange(amax - 0.05, amax + 0.05, 0.001):
