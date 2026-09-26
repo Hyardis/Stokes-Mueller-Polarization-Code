@@ -484,7 +484,7 @@ def plot_optimized_geometry(material = "Mo", incidence = "variable", show = "cha
 
 def plot_setup(vector, E_eV, element, incidence, orientation, show = "all", source = "auto", simplify_expressions = False, show_title = True, return_data = True, export_data = False):
     """
-    Plot simualted data for an optical system as a function of setup geometry. 
+    Plot simulated data for an optical system as a function of setup geometry. 
 
     The optical setup may contain an arbitrary number of transmissive or optical elements,
     or their combination. The setup is defined by three parallel lists: see parameters 
@@ -496,7 +496,7 @@ def plot_setup(vector, E_eV, element, incidence, orientation, show = "all", sour
     vector : array-like
         incident beam Stokes vector
     E_eV : float
-        Energy of the incident beam in electronvolts.
+        Energy of the incident beam in electronvolts
     element : list or tuple of str
         sequence of elements IDs':
             'lp' for linear polarizer
@@ -505,7 +505,7 @@ def plot_setup(vector, E_eV, element, incidence, orientation, show = "all", sour
             material of a mirror - chemical fromula (e.g., 'Au' or 'MgF2')
     incidence : list or tuple of floats
         Incidence angle onto a mirror in degrees. Relevant only for reflective elements 
-        (may be set to arbitary number for transmissive elements).  
+        (may be set to an arbitary number for transmissive elements).  
     orientation : list or tuple of floats or np.ndarrays
         List or tuple of elements orientations. The to-be-parametrized element orientations 
         must be passed on as a numpy.arange (up to 2 parametrized orientation angles 
@@ -529,13 +529,13 @@ def plot_setup(vector, E_eV, element, incidence, orientation, show = "all", sour
     simplify_expressions : bool, optional
         Perform SymPy simplification of symbolic expressions of the different metrics.
         Suitable only for smaller and simple setups, gets very computationally demanding 
-        for larger optical setups. Default is False
+        for larger optical setups. Default is False.
     show_title : bool, optional
-        Show the title of the plot. May be set to False when the title is undesirable, 
+        Show the title of the plot. May be set to False when the title is unwanted, 
         e.g., when generating figures for a thesis. Default is True
     return_data : bool, optional
-        Option to return the data in a form of array (for 1 parameter) or nested array 
-        (for 2 parameters). Default is True
+        Option to return the data in a form of array. Only viable for a single parameter simulation. 
+        Default is True.
     export_data : bool, optional
         Option to export data into a 'output.csv' file in the current directory.
         Relevant only for a single parameter. If the file is not present,
