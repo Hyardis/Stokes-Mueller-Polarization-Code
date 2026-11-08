@@ -51,7 +51,7 @@ def plot_data(data, angles = "all"):
     >>> plot_data(subtracted_data)
     """
     if isinstance(data, np.ndarray):
-        plt.imshow(data, cmap = "viridis", origin = "lower")
+        plt.imshow(data, cmap = "inferno", origin = "lower")
         plt.colorbar(label = "intensity")
         # plt.title("Data plot")
         plt.xlabel("x")
