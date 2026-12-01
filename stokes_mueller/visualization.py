@@ -70,7 +70,7 @@ def plot_data(data, angles = "all"):
         
         for angle in angles_range:
             plt.figure()
-            plt.imshow(data[angle], cmap = "viridis", origin = "lower")
+            plt.imshow(data[angle], cmap = "inferno", origin = "lower")
             plt.colorbar(label = "intensity")
             plt.title(f"Data plot for {angle}°")
     
